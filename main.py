@@ -59,3 +59,31 @@ def list_albums(limit: int = 20):
     return albums
 
 from services.image_service import convert_cover_to_pixels
+
+@app.get("/album-cover/{album_id}")
+def get_album_cover(album_id: int):
+
+    conn = get_connection()
+    cur = conn.cursor()
+
+    cur.execute(
+        "SELECT cover_url FROM albums WHERE id = %s",
+        (album_id,)
+    )
+
+    album = cur.fetchone()
+
+    cur.close()
+    conn.close()
+
+
+    if not album:
+        raise HTTPException(
+            status_code=404,
+            detail="Album not found"
+        )
+
+
+    return convert_cover_to_pixels(
+        album["cover_url"]
+    )
