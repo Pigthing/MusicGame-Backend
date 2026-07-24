@@ -57,3 +57,5 @@ def list_albums(limit: int = 20):
     cur.close()
     conn.close()
     return albums
+
+from services.image_service import convert_cover_to_pixels
